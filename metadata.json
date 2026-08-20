@@ -1,0 +1,8 @@
+{
+  "name": "Remix ArogyaGrid AI",
+  "description": "Federated AI for National Healthcare Resource Intelligence, predictive demand forecasting, early stock-out warnings, cross-facility redistribution, and national healthcare command center operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

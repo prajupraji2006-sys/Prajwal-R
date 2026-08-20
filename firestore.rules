@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Emergency incident logs & reports
+    match /emergency_logs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Cross-facility redistribution plans & approvals
+    match /redistribution_plans/{planId} {
+      allow read, write: if true;
+    }
+
+    // Facility notes & shift logs
+    match /phc_notes/{noteId} {
+      allow read, write: if true;
+    }
+
+    // User preferences & pinned facilities
+    match /user_preferences/{userId} {
+      allow read, write: if true;
+    }
+  }
+}
